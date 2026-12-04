@@ -162,8 +162,11 @@ This work relies on the following technologies, libraries or resources:
 
  - [.NET Framework](https://dotnet.microsoft.com/en-us/download/dotnet-framework)
  - [Selenium.WebDriver](https://www.nuget.org/packages/selenium.webdriver)
+ - [ChromeDriver](https://developer.chrome.com/docs/chromedriver) — Chromium WebDriver implementation, available through the [Selenium.WebDriver.ChromeDriver](https://www.nuget.org/packages/Selenium.WebDriver.ChromeDriver) NuGet package maintained by jsakamoto.
  - [HtmlAgilityPack](https://www.nuget.org/packages/HtmlAgilityPack)
  - [DevCase](https://github.com/ElektroStudios/DevCase.github.io)
+ - BT4G — external search service used as the source of search results.
+ - [Conrad Akunga](https://www.conradakunga.com/) — reference for HTTP certificate validation handling in `NetworkHelper`.
 
 ## ⚠️ Disclaimer
 
