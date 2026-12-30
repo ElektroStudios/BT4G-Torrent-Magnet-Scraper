@@ -85,7 +85,6 @@ jobs:
         run: |
           import os
           import shutil
-          import zipfile
           from pathlib import Path
 
           workspace = Path(os.environ['GITHUB_WORKSPACE'])
@@ -140,10 +139,9 @@ jobs:
                       raise ValueError(f'Expected runtime directory: {directory}')
                   shutil.rmtree(directory)
 
-          # The ISS references this file explicitly. Preserve the original
-          # empty UTF-8 BOM history, never a user's populated history.
-          with zipfile.ZipFile(workspace / '# Inno Setup source-code.zip') as archive:
-              history = archive.read('{app}/cache/BT4G History.txt')
+          # The ISS references this file explicitly. Use the tracked empty
+          # UTF-8 BOM history template, never a user's populated history.
+          history = (workspace / 'templates/cache/BT4G History.txt').read_bytes()
           if history != bytes((0xEF, 0xBB, 0xBF)):
               raise ValueError('The installer history template is not an empty UTF-8 BOM file.')
           cache = target / 'cache'
@@ -172,8 +170,8 @@ jobs:
       changelog-path: 'Docs/CHANGELOG.md'
       executable: 'BT4G Torrent Magnet Scraper.exe'
 
-      # Replace the legacy application payload, leaving the original ZIP unchanged.
-      replace-app-payload: true
+      # Require an empty application directory in the installer source archive.
+      replace-app-payload: false
 
       # Exclude PDB symbols and assembly XML documentation from both packages.
       # Preserve runtime dependencies and configuration files.
